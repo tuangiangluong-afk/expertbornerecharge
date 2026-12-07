@@ -10,6 +10,9 @@ import Breadcrumbs from "@/components/seo/Breadcrumbs";
 export const metadata = {
     title: "Contact : audit de puissance et devis borne",
     description: "Particuliers, copropriétés et entreprises : demandez l'audit de puissance et le devis d'installation de votre point de recharge.",
+    alternates: {
+        canonical: "https://expertbornerecharge.com/contact",
+    },
 };
 
 

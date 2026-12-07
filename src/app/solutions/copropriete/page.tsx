@@ -11,6 +11,9 @@ import Image from "next/image";
 export const metadata = {
     title: clampTitle("Borne Recharge Copropriété : Guide Syndic & Droit à la Prise"),
     description: clampDescription("Tout comprendre sur la recharge en copropriété. Droit à la prise, infrastructure collective, subventions ADVENIR et gestion de la facturation."),
+    alternates: {
+        canonical: "https://expertbornerecharge.com/solutions/copropriete",
+    },
 };
 
 export default function SolutionCopro() {

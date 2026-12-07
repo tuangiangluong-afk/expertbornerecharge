@@ -37,6 +37,7 @@ export async function POST(request: Request) {
         const isB2B = leadSegment === 'B2B';
 
         // 1. SAVE TO DATABASE (Supabase) - NON-BLOCKING
+        let dbSaved = false;
         try {
             const metadata: Record<string, unknown> = {
                 owner_status: ownerStatus,
@@ -80,6 +81,8 @@ export async function POST(request: Request) {
 
             if (dbError) {
                 console.error('Supabase DB Error:', dbError);
+            } else {
+                dbSaved = true;
             }
         } catch (dbEx) {
             console.error('Supabase Exception (non-blocking):', dbEx);
@@ -162,7 +165,7 @@ export async function POST(request: Request) {
                     </div>
                 ` : '';
 
-                await resend.emails.send({
+                const resendResponse = await resend.emails.send({
                     from: 'Expert Borne Recharge <hello@expertbornerecharge.com>',
                     to: ['hello@expertbornerecharge.com'],
                     subject,
@@ -201,7 +204,11 @@ export async function POST(request: Request) {
                         </ul>
                     `,
                 });
-                emailSent = true;
+                if (resendResponse.error) {
+                    console.error('Resend API Error (non-blocking):', resendResponse.error);
+                } else {
+                    emailSent = true;
+                }
             } catch (resendErr) {
                 console.error('Resend Error (non-blocking):', resendErr);
             }
@@ -294,8 +301,17 @@ export async function POST(request: Request) {
             devis_hash: vudResult.devis_data.devis_hash || ''
         } : null;
 
+        if (!dbSaved && !emailSent && !vudDetails) {
+            console.error('❌ [API/LEADS] Total delivery failure: Supabase, Resend, and ViteUnDevis all failed.');
+            return NextResponse.json(
+                { error: 'Erreur lors de l\'enregistrement de votre demande. Veuillez réessayer.' },
+                { status: 500 }
+            );
+        }
+
         return NextResponse.json({ 
             success: true, 
+            dbSaved,
             emailSent,
             vud: vudDetails
         });

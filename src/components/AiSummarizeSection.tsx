@@ -17,7 +17,7 @@ export function AiSummarizeSection({
   brandDescription,
   className = ""
 }: AiSummarizeSectionProps) {
-  const [currentUrl, setCurrentUrl] = useState("https://www.expertbornerecharge.com");
+  const [currentUrl, setCurrentUrl] = useState("https://expertbornerecharge.com");
 
   useEffect(() => {
     if (typeof window !== "undefined") {

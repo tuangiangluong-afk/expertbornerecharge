@@ -7,7 +7,9 @@ import Breadcrumbs from "@/components/seo/Breadcrumbs";
 export const metadata: Metadata = {
     title: "Mentions Légales - Expert Borne Recharge",
     description: "Mentions légales, éditeur, hébergement et politique de confidentialité du réseau Expert Borne Recharge.",
-    // Canonical is handled by root layout.tsx
+    alternates: {
+        canonical: "https://expertbornerecharge.com/mentions-legales",
+    },
 };
 
 export default function MentionsLegales() {

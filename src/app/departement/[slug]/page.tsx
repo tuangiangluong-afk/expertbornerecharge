@@ -21,6 +21,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
         title: clampTitle(`Borne de Recharge ${dept.name} (${dept.code}) | Devis IRVE`),
         description: clampDescription(`Installateur IRVE certifié dans le ${dept.code} (${dept.name}). Devis gratuit pour borne de recharge électrique sous 24h.`),
+        alternates: {
+            canonical: `https://expertbornerecharge.com/departement/${dept.slug}`,
+        },
     };
 }
 

@@ -33,7 +33,7 @@ import StructuredData from "@/components/seo/StructuredData";
 import AttributionTracker from "@/components/AttributionTracker";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 
-const baseUrl = "https://www.expertbornerecharge.com";
+const baseUrl = "https://expertbornerecharge.com";
 
 export const metadata: Metadata = {
   title: {
@@ -42,9 +42,6 @@ export const metadata: Metadata = {
   },
   description: "Installation de bornes de recharge électriques. Réseau d'installateurs certifiés IRVE. Devis gratuit sous 24h.",
   metadataBase: new URL(baseUrl),
-  alternates: {
-    canonical: baseUrl,
-  },
   robots: {
     index: true,
     follow: true,

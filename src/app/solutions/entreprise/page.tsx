@@ -11,6 +11,9 @@ import Image from "next/image";
 export const metadata = {
     title: clampTitle("Bornes de Recharge Entreprise & Flottes : Obligations LOM 2026"),
     description: clampDescription("Équipez votre parking d'entreprise. Obligations loi LOM, avantages fiscaux, rechargement collaborateurs et visiteurs. Devis pour flotte pro."),
+    alternates: {
+        canonical: "https://expertbornerecharge.com/solutions/entreprise",
+    },
 };
 
 export default function SolutionEntreprise() {

@@ -51,6 +51,9 @@ export async function generateMetadata({
             `borne ${city.department}`,
             `installateur borne ${city.departmentName}`,
         ],
+        alternates: {
+            canonical: `https://expertbornerecharge.com/installation/${city.slug}`,
+        },
         openGraph: {
             title,
             description,

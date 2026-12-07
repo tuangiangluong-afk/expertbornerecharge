@@ -11,6 +11,9 @@ import Image from "next/image";
 export const metadata = {
     title: clampTitle("Installation Borne de Recharge Maison : Le Guide 2026"),
     description: clampDescription("Tout savoir sur l'installation d'une Wallbox en maison individuelle. Prix, Crédit d'Impôt, Puissance (7kW vs 22kW), et comparatif des meilleures bornes."),
+    alternates: {
+        canonical: "https://expertbornerecharge.com/solutions/maison",
+    },
 };
 
 export default function SolutionMaison() {
